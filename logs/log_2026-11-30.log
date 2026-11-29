@@ -1,0 +1,3 @@
+2026-11-30 00:30:58,184 - INFO - Starting division operation
+2026-11-30 00:30:58,184 - ERROR - Error in divide_numbers: division by zero
+2026-11-30 00:30:58,184 - ERROR - Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\test_expection.py , line 11 : Custom error occurred during division

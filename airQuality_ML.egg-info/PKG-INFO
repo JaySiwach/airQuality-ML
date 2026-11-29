@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: airQuality-ML
+Version: 0.1
+Author: Apoorv Sahu Jay Siwach
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: scikit-learn
+Requires-Dist: flask
+Dynamic: author
+Dynamic: requires-dist
