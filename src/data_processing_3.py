@@ -20,7 +20,7 @@ from src.custom_exception_2 import CustomException
 logger = get_logger(__name__)
 
 
-class DataProcessor:
+class DataProcessor: 
 
     def __init__(self, input_path, output_path):
         self.input_path = input_path
