@@ -1,25 +1,27 @@
-# src\model_training_4.py
-#---------------------------
-
-
 # src/model_training_4.py
 # ---------------------------
-
 import os
 import joblib
 import pandas as pd
 import numpy as np
+import mlflow
+import mlflow.sklearn
+import mlflow.xgboost
+
 from sklearn.ensemble import (
     RandomForestRegressor,
     GradientBoostingRegressor
 )
+
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.linear_model import LinearRegression
+
 from sklearn.metrics import (
     r2_score,
     mean_absolute_error,
     mean_squared_error
 )
+
 from xgboost import XGBRegressor
 
 # Logger
@@ -29,7 +31,7 @@ from src.logger_1 import get_logger
 from src.custom_exception_2 import CustomException
 
 
-# Initializing logger
+# Initialize logger
 logger = get_logger(__name__)
 
 
@@ -38,12 +40,15 @@ class ModelTraining:
     def __init__(self, processed_data_path="artifacts/processed"):
 
         self.processed_data_path = processed_data_path
-
         self.model_dir = "artifacts/models"
 
         os.makedirs(self.model_dir, exist_ok=True)
 
-        logger.info("Model directory created at %s", self.model_dir)
+        logger.info(
+            "Model directory created at %s",
+            self.model_dir
+        )
+
         logger.info("Model Training initialized successfully")
 
         self.models = {}
@@ -91,19 +96,19 @@ class ModelTraining:
 
         except Exception as e:
 
-            logger.error("Error loading data: %s", e)
+            logger.exception("Error loading processed data")
 
             raise CustomException(
                 "Failed to load data for model training",
                 e
             )
 
-    # 2. Initialize and train models
-    def train_model(self):
+    # 2. Initialize regression models
+    def initialize_models(self):
 
         try:
 
-            logger.info("Starting model training...")
+            logger.info("Initializing regression models...")
 
             self.models = {
 
@@ -143,49 +148,105 @@ class ModelTraining:
                     )
             }
 
+            logger.info(
+                "All regression models initialized successfully"
+            )
+
+        except Exception as e:
+
+            logger.exception("Error initializing models")
+
+            raise CustomException(
+                "Failed to initialize models",
+                e
+            )
+
+    # 3. Train models
+    def train_model(self):
+
+        try:
+
+            logger.info("Starting model training...")
+
             self.trained_models = {}
 
             for model_name, model in self.models.items():
 
                 logger.info("Training %s", model_name)
 
-                model.fit(
-                    self.X_train,
-                    self.y_train
-                )
+                with mlflow.start_run(
+                    run_name=model_name,
+                    nested=True
+                ):
 
-                self.trained_models[model_name] = model
+                    # Train model
+                    model.fit(
+                        self.X_train,
+                        self.y_train
+                    )
 
-                # Save individual model
-                model_filename = (
-                    model_name.replace(" ", "_") + ".pkl"
-                )
+                    self.trained_models[model_name] = model
 
-                joblib.dump(
-                    model,
-                    os.path.join(
+                    # Log parameters
+                    mlflow.log_param(
+                        "model_name",
+                        model_name
+                    )
+
+                    mlflow.log_params(
+                        model.get_params()
+                    )
+
+                    # Save model locally
+                    model_filename = (
+                        model_name.replace(" ", "_") + ".pkl"
+                    )
+
+                    model_path = os.path.join(
                         self.model_dir,
                         model_filename
                     )
-                )
 
-                logger.info(
-                    "%s trained and saved successfully",
-                    model_name
-                )
+                    joblib.dump(
+                        model,
+                        model_path
+                    )
+
+                    # Log model with correct MLflow flavor
+                    if isinstance(model, XGBRegressor):
+
+                        mlflow.xgboost.log_model(
+                            model,
+                            name="model"
+                        )
+
+                    else:
+
+                        mlflow.sklearn.log_model(
+                            model,
+                            name="model",
+                            skops_trusted_types=[
+                                "sklearn.tree._tree.Tree"
+                            ]
+                        )
+
+                    logger.info(
+                        "%s trained and saved successfully",
+                        model_name
+                    )
 
             logger.info("All models trained successfully")
 
         except Exception as e:
 
-            logger.error("Error training models: %s", e)
+            logger.exception("Error training models")
 
             raise CustomException(
                 "Failed to train models",
                 e
             )
 
-    # 3. Evaluate trained models
+    # 4. Evaluate trained models
     def evaluate_model(self):
 
         try:
@@ -196,10 +257,12 @@ class ModelTraining:
 
             for model_name, model in self.trained_models.items():
 
+                logger.info("Evaluating %s", model_name)
+
                 # Predictions
                 y_pred = model.predict(self.X_test)
 
-                # Evaluation metrics
+                # Calculate metrics
                 r2 = r2_score(
                     self.y_test,
                     y_pred
@@ -217,6 +280,7 @@ class ModelTraining:
 
                 rmse = np.sqrt(mse)
 
+                # Store results
                 results.append({
 
                     "Model": model_name,
@@ -231,48 +295,86 @@ class ModelTraining:
 
                 })
 
+                # Log evaluation metrics in a separate run
+                with mlflow.start_run(
+                    run_name=f"{model_name}_Evaluation",
+                    nested=True
+                ):
+
+                    mlflow.log_param(
+                        "model_name",
+                        model_name
+                    )
+
+                    mlflow.log_metrics({
+
+                        "r2_score": float(r2),
+
+                        "mae": float(mae),
+
+                        "mse": float(mse),
+
+                        "rmse": float(rmse)
+
+                    })
+
+                # Logger output
                 logger.info("-----------------------------")
+
                 logger.info("Model: %s", model_name)
+
                 logger.info("R2 Score: %.4f", r2)
+
                 logger.info("MAE: %.4f", mae)
+
                 logger.info("MSE: %.4f", mse)
+
                 logger.info("RMSE: %.4f", rmse)
 
-            # Convert results into DataFrame
+            # Create DataFrame
             self.results_df = pd.DataFrame(results)
 
-            # Sort models by R2 score
+            # Sort by R2 score
             self.results_df = self.results_df.sort_values(
                 by="r2_score",
                 ascending=False
-            )
-
-            logger.info("Model evaluation completed successfully")
-
-            print("\nModel Evaluation Results:")
-            print(self.results_df.to_string(index=False))
+            ).reset_index(drop=True)
 
             # Save evaluation results
+            results_path = os.path.join(
+                self.model_dir,
+                "model_evaluation_results.csv"
+            )
+
             self.results_df.to_csv(
-                os.path.join(
-                    self.model_dir,
-                    "model_evaluation_results.csv"
-                ),
+                results_path,
                 index=False
             )
 
-            logger.info("Evaluation results saved successfully")
+            logger.info(
+                "Model evaluation completed successfully"
+            )
+
+            logger.info(
+                "Evaluation results saved successfully"
+            )
+
+            print("\nModel Evaluation Results:")
+
+            print(
+                self.results_df.to_string(index=False)
+            )
 
         except Exception as e:
 
-            logger.error("Error evaluating models: %s", e)
+            logger.exception("Error evaluating models")
 
             raise CustomException(
                 "Failed to evaluate models",
                 e
             )
 
-    # 4. Select best model
+    # 5. Select best model
     def select_best_model(self):
 
         try:
@@ -280,7 +382,10 @@ class ModelTraining:
             logger.info("Selecting best model...")
 
             if self.results_df is None or self.results_df.empty:
-                raise ValueError("Model evaluation results are empty")
+
+                raise ValueError(
+                    "Model evaluation results are empty"
+                )
 
             # Select model with highest R2 score
             best_model_name = self.results_df.iloc[0]["Model"]
@@ -291,14 +396,56 @@ class ModelTraining:
 
             self.best_model_name = best_model_name
 
-            # Save best model
+            # Save best model locally
+            best_model_path = os.path.join(
+                self.model_dir,
+                "best_model.pkl"
+            )
+
             joblib.dump(
                 self.best_model,
+                best_model_path
+            )
+
+            # Save best model name
+            with open(
                 os.path.join(
                     self.model_dir,
-                    "best_model.pkl"
-                )
+                    "best_model_name.txt"
+                ),
+                "w",
+                encoding="utf-8"
+            ) as file:
+
+                file.write(best_model_name)
+
+            # Log best model information
+            mlflow.log_param(
+                "best_model_name",
+                best_model_name
             )
+
+            best_metrics = self.results_df.iloc[0]
+
+            mlflow.log_metrics({
+
+                "best_r2_score": float(
+                    best_metrics["r2_score"]
+                ),
+
+                "best_mae": float(
+                    best_metrics["mae"]
+                ),
+
+                "best_mse": float(
+                    best_metrics["mse"]
+                ),
+
+                "best_rmse": float(
+                    best_metrics["rmse"]
+                )
+
+            })
 
             logger.info(
                 "Best model selected: %s",
@@ -307,18 +454,23 @@ class ModelTraining:
 
             print("\nBest Model:", best_model_name)
 
+            print(
+                "Best R2 Score:",
+                round(best_metrics["r2_score"], 4)
+            )
+
             return self.best_model
 
         except Exception as e:
 
-            logger.error("Error selecting best model: %s", e)
+            logger.exception("Error selecting best model")
 
             raise CustomException(
                 "Error in selecting best model",
                 e
             )
 
-    # 5. Run complete model training pipeline
+    # 6. Run complete training pipeline
     def run(self):
 
         try:
@@ -329,6 +481,9 @@ class ModelTraining:
 
             # Load processed data
             self.load_data()
+
+            # Initialize models
+            self.initialize_models()
 
             # Train models
             self.train_model()
@@ -344,7 +499,9 @@ class ModelTraining:
             )
 
             print("\n================================")
+
             print("MODEL TRAINING COMPLETED")
+
             print("================================")
 
             print(
@@ -364,9 +521,8 @@ class ModelTraining:
 
         except Exception as e:
 
-            logger.error(
-                "Error in model training pipeline: %s",
-                e
+            logger.exception(
+                "Error in model training pipeline"
             )
 
             raise CustomException(
@@ -375,12 +531,27 @@ class ModelTraining:
             )
 
 
-# Main execution
+# 7. Main execution
 if __name__ == "__main__":
 
-    model_trainer = ModelTraining(
-        processed_data_path="artifacts/processed"
-    )
+    try:
 
-    model_trainer.run()
+        # Set MLflow experiment
+        mlflow.set_experiment(
+            "Air_Quality_Prediction"
+        )
 
+        # Start parent MLflow run
+        with mlflow.start_run(
+            run_name="Air_Quality_Model_Training"
+        ):
+
+            model_trainer = ModelTraining(
+                processed_data_path="artifacts/processed"
+            )
+
+            model_trainer.run()
+
+    except Exception as e:
+        logger.exception("Main execution failed")
+        raise CustomException("Model training failed", e)

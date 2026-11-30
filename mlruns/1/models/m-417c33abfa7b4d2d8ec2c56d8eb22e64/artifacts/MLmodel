@@ -1,0 +1,24 @@
+artifact_path: file:C:/Users/pc/OneDrive/Desktop/airQuality-ML/mlruns/1/models/m-417c33abfa7b4d2d8ec2c56d8eb22e64/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.10
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.18.0
+model_id: m-417c33abfa7b4d2d8ec2c56d8eb22e64
+model_size_bytes: 112041
+model_uuid: m-417c33abfa7b4d2d8ec2c56d8eb22e64
+prompts: null
+run_id: 70530112d2294882a02dc26fdd0804a6
+utc_time_created: '2026-11-30 18:13:45.925122'

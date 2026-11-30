@@ -9,5 +9,6 @@ matplotlib
 seaborn
 flask
 xgboost
+mlflow
 
 

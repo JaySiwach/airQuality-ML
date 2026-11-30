@@ -9,5 +9,6 @@ Requires-Dist: matplotlib
 Requires-Dist: seaborn
 Requires-Dist: flask
 Requires-Dist: xgboost
+Requires-Dist: mlflow
 Dynamic: author
 Dynamic: requires-dist

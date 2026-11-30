@@ -76,3 +76,175 @@
 2026-11-30 23:12:49,691 - INFO - Selecting best model...
 2026-11-30 23:12:49,698 - INFO - Best model selected: XGBoost Regressor
 2026-11-30 23:12:49,699 - INFO - Model training pipeline completed successfully
+2026-11-30 23:32:29,060 - INFO - Model directory created at artifacts/models
+2026-11-30 23:32:29,060 - INFO - Model Training initialized successfully
+2026-11-30 23:32:29,060 - INFO - Starting complete model training pipeline
+2026-11-30 23:32:29,060 - INFO - Loading processed data...
+2026-11-30 23:32:29,067 - INFO - Processed data loaded successfully
+2026-11-30 23:32:29,068 - INFO - Initializing regression models...
+2026-11-30 23:32:29,068 - INFO - All regression models initialized successfully
+2026-11-30 23:32:29,068 - INFO - Starting model training...
+2026-11-30 23:32:29,068 - INFO - Training Random Forest Regressor
+2026-11-30 23:32:49,840 - ERROR - Error training models: The saved sklearn model references untrusted types. If you are sure loading these types is safe, set the 'skops_trusted_types' parameter when calling 'log_model' or 'save_model' to the list of trusted types. Root error: Untrusted types found in the file: ['sklearn.tree._tree.Tree'].
+
+- sklearn.tree._tree.Tree: sklearn.tree._tree.Tree (the shared node storage for DecisionTree*, RandomForest*, ExtraTrees*, and GradientBoosting* models) stores raw node indices (left_child, right_child, feature) that scikit-learn indexes into without bounds checking. A malicious file can set these to out-of-range values: skops loads the object successfully, but calling .predict() on it can then crash the process (segfault) or read out-of-bounds memory. If you created the file yourself or otherwise fully trust its source, you can load it with trusted=["sklearn.tree._tree.Tree"].
+
+Only add the specific types you have reviewed and trust to the `trusted` argument; avoid passing everything reported by get_untrusted_types() just to make a file load.
+2026-11-30 23:32:49,840 - ERROR - Error in model training pipeline: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 213 : Failed to train models
+2026-11-30 23:32:49,847 - ERROR - Main execution failed: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 389 : Error in running model training pipeline
+2026-11-30 23:37:04,119 - INFO - Model directory created at artifacts/models
+2026-11-30 23:37:04,120 - INFO - Model Training initialized successfully
+2026-11-30 23:37:04,120 - INFO - Starting complete model training pipeline
+2026-11-30 23:37:04,120 - INFO - Loading processed data...
+2026-11-30 23:37:04,125 - INFO - Processed data loaded successfully
+2026-11-30 23:37:04,125 - INFO - Initializing regression models...
+2026-11-30 23:37:04,125 - INFO - All regression models initialized successfully
+2026-11-30 23:37:04,125 - INFO - Starting model training...
+2026-11-30 23:37:04,125 - INFO - Training Random Forest Regressor
+2026-11-30 23:37:09,917 - INFO - Random Forest Regressor trained and saved successfully
+2026-11-30 23:37:09,931 - INFO - Training Decision Tree Regressor
+2026-11-30 23:37:13,435 - INFO - Decision Tree Regressor trained and saved successfully
+2026-11-30 23:37:13,442 - INFO - Training Linear Regression
+2026-11-30 23:37:16,844 - INFO - Linear Regression trained and saved successfully
+2026-11-30 23:37:16,851 - INFO - Training XGBoost Regressor
+2026-11-30 23:37:17,151 - ERROR - Error training models: The saved sklearn model references untrusted types. If you are sure loading these types is safe, set the 'skops_trusted_types' parameter when calling 'log_model' or 'save_model' to the list of trusted types. Root error: Untrusted types found in the file: ['xgboost.core.Booster', 'xgboost.sklearn.XGBRegressor'].
+2026-11-30 23:37:17,151 - ERROR - Error in model training pipeline: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 217 : Failed to train models
+2026-11-30 23:37:17,161 - ERROR - Main execution failed: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 401 : Error in running model training pipeline
+2026-11-30 23:37:41,941 - INFO - Model directory created at artifacts/models
+2026-11-30 23:37:41,942 - INFO - Model Training initialized successfully
+2026-11-30 23:37:41,942 - INFO - Starting complete model training pipeline
+2026-11-30 23:37:41,942 - INFO - Loading processed data...
+2026-11-30 23:37:41,948 - INFO - Processed data loaded successfully
+2026-11-30 23:37:41,948 - INFO - Initializing regression models...
+2026-11-30 23:37:41,948 - INFO - All regression models initialized successfully
+2026-11-30 23:37:41,948 - INFO - Starting model training...
+2026-11-30 23:37:41,948 - INFO - Training Random Forest Regressor
+2026-11-30 23:37:46,720 - INFO - Random Forest Regressor trained and saved successfully
+2026-11-30 23:37:46,727 - INFO - Training Decision Tree Regressor
+2026-11-30 23:37:50,082 - INFO - Decision Tree Regressor trained and saved successfully
+2026-11-30 23:37:50,089 - INFO - Training Linear Regression
+2026-11-30 23:37:53,567 - INFO - Linear Regression trained and saved successfully
+2026-11-30 23:37:53,574 - INFO - Training XGBoost Regressor
+2026-11-30 23:37:53,892 - ERROR - Error training models: The saved sklearn model references untrusted types. If you are sure loading these types is safe, set the 'skops_trusted_types' parameter when calling 'log_model' or 'save_model' to the list of trusted types. Root error: Untrusted types found in the file: ['xgboost.core.Booster', 'xgboost.sklearn.XGBRegressor'].
+2026-11-30 23:37:53,893 - ERROR - Error in model training pipeline: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 217 : Failed to train models
+2026-11-30 23:37:53,904 - ERROR - Main execution failed: Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\src\model_training_4.py , line 401 : Error in running model training pipeline
+2026-11-30 23:42:08,949 - INFO - Model directory created at artifacts/models
+2026-11-30 23:42:08,949 - INFO - Model Training initialized successfully
+2026-11-30 23:42:08,949 - INFO - Starting complete model training pipeline
+2026-11-30 23:42:08,950 - INFO - Loading processed data...
+2026-11-30 23:42:08,955 - INFO - Processed data loaded successfully
+2026-11-30 23:42:08,955 - INFO - Initializing regression models...
+2026-11-30 23:42:08,955 - INFO - All regression models initialized successfully
+2026-11-30 23:42:08,955 - INFO - Starting model training...
+2026-11-30 23:42:08,955 - INFO - Training Random Forest Regressor
+2026-11-30 23:42:13,467 - INFO - Random Forest Regressor trained and saved successfully
+2026-11-30 23:42:13,475 - INFO - Training Decision Tree Regressor
+2026-11-30 23:42:16,732 - INFO - Decision Tree Regressor trained and saved successfully
+2026-11-30 23:42:16,739 - INFO - Training Linear Regression
+2026-11-30 23:42:20,059 - INFO - Linear Regression trained and saved successfully
+2026-11-30 23:42:20,067 - INFO - Training XGBoost Regressor
+2026-11-30 23:42:23,380 - INFO - XGBoost Regressor trained and saved successfully
+2026-11-30 23:42:23,387 - INFO - Training Gradient Boosting Regressor
+2026-11-30 23:42:27,118 - INFO - Gradient Boosting Regressor trained and saved successfully
+2026-11-30 23:42:27,125 - INFO - All models trained successfully
+2026-11-30 23:42:27,125 - INFO - Starting model evaluation...
+2026-11-30 23:42:27,125 - INFO - Evaluating Random Forest Regressor
+2026-11-30 23:42:27,189 - INFO - -----------------------------
+2026-11-30 23:42:27,189 - INFO - Model: Random Forest Regressor
+2026-11-30 23:42:27,189 - INFO - R2 Score: 0.9758
+2026-11-30 23:42:27,190 - INFO - MAE: 3.8115
+2026-11-30 23:42:27,190 - INFO - MSE: 60.2736
+2026-11-30 23:42:27,190 - INFO - RMSE: 7.7636
+2026-11-30 23:42:27,190 - INFO - Evaluating Decision Tree Regressor
+2026-11-30 23:42:27,225 - INFO - -----------------------------
+2026-11-30 23:42:27,226 - INFO - Model: Decision Tree Regressor
+2026-11-30 23:42:27,226 - INFO - R2 Score: 0.9607
+2026-11-30 23:42:27,226 - INFO - MAE: 4.9880
+2026-11-30 23:42:27,226 - INFO - MSE: 97.8064
+2026-11-30 23:42:27,226 - INFO - RMSE: 9.8897
+2026-11-30 23:42:27,226 - INFO - Evaluating Linear Regression
+2026-11-30 23:42:27,263 - INFO - -----------------------------
+2026-11-30 23:42:27,263 - INFO - Model: Linear Regression
+2026-11-30 23:42:27,263 - INFO - R2 Score: 0.9693
+2026-11-30 23:42:27,263 - INFO - MAE: 4.5729
+2026-11-30 23:42:27,263 - INFO - MSE: 76.3839
+2026-11-30 23:42:27,263 - INFO - RMSE: 8.7398
+2026-11-30 23:42:27,263 - INFO - Evaluating XGBoost Regressor
+2026-11-30 23:42:27,315 - INFO - -----------------------------
+2026-11-30 23:42:27,316 - INFO - Model: XGBoost Regressor
+2026-11-30 23:42:27,316 - INFO - R2 Score: 0.9792
+2026-11-30 23:42:27,316 - INFO - MAE: 3.5228
+2026-11-30 23:42:27,316 - INFO - MSE: 51.6497
+2026-11-30 23:42:27,316 - INFO - RMSE: 7.1868
+2026-11-30 23:42:27,316 - INFO - Evaluating Gradient Boosting Regressor
+2026-11-30 23:42:27,373 - INFO - -----------------------------
+2026-11-30 23:42:27,373 - INFO - Model: Gradient Boosting Regressor
+2026-11-30 23:42:27,373 - INFO - R2 Score: 0.9757
+2026-11-30 23:42:27,373 - INFO - MAE: 4.0894
+2026-11-30 23:42:27,373 - INFO - MSE: 60.5748
+2026-11-30 23:42:27,373 - INFO - RMSE: 7.7830
+2026-11-30 23:42:27,377 - INFO - Model evaluation completed successfully
+2026-11-30 23:42:27,377 - INFO - Evaluation results saved successfully
+2026-11-30 23:42:27,380 - INFO - Selecting best model...
+2026-11-30 23:42:27,406 - INFO - Best model selected: XGBoost Regressor
+2026-11-30 23:42:27,407 - INFO - Model training pipeline completed successfully
+2026-11-30 23:43:41,333 - INFO - Model directory created at artifacts/models
+2026-11-30 23:43:41,333 - INFO - Model Training initialized successfully
+2026-11-30 23:43:41,333 - INFO - Starting complete model training pipeline
+2026-11-30 23:43:41,333 - INFO - Loading processed data...
+2026-11-30 23:43:41,339 - INFO - Processed data loaded successfully
+2026-11-30 23:43:41,339 - INFO - Initializing regression models...
+2026-11-30 23:43:41,339 - INFO - All regression models initialized successfully
+2026-11-30 23:43:41,339 - INFO - Starting model training...
+2026-11-30 23:43:41,339 - INFO - Training Random Forest Regressor
+2026-11-30 23:43:45,849 - INFO - Random Forest Regressor trained and saved successfully
+2026-11-30 23:43:45,856 - INFO - Training Decision Tree Regressor
+2026-11-30 23:43:49,401 - INFO - Decision Tree Regressor trained and saved successfully
+2026-11-30 23:43:49,409 - INFO - Training Linear Regression
+2026-11-30 23:43:52,764 - INFO - Linear Regression trained and saved successfully
+2026-11-30 23:43:52,773 - INFO - Training XGBoost Regressor
+2026-11-30 23:43:56,026 - INFO - XGBoost Regressor trained and saved successfully
+2026-11-30 23:43:56,034 - INFO - Training Gradient Boosting Regressor
+2026-11-30 23:44:00,246 - INFO - Gradient Boosting Regressor trained and saved successfully
+2026-11-30 23:44:00,255 - INFO - All models trained successfully
+2026-11-30 23:44:00,255 - INFO - Starting model evaluation...
+2026-11-30 23:44:00,255 - INFO - Evaluating Random Forest Regressor
+2026-11-30 23:44:00,321 - INFO - -----------------------------
+2026-11-30 23:44:00,321 - INFO - Model: Random Forest Regressor
+2026-11-30 23:44:00,321 - INFO - R2 Score: 0.9758
+2026-11-30 23:44:00,321 - INFO - MAE: 3.8115
+2026-11-30 23:44:00,321 - INFO - MSE: 60.2736
+2026-11-30 23:44:00,322 - INFO - RMSE: 7.7636
+2026-11-30 23:44:00,322 - INFO - Evaluating Decision Tree Regressor
+2026-11-30 23:44:00,360 - INFO - -----------------------------
+2026-11-30 23:44:00,360 - INFO - Model: Decision Tree Regressor
+2026-11-30 23:44:00,360 - INFO - R2 Score: 0.9607
+2026-11-30 23:44:00,360 - INFO - MAE: 4.9880
+2026-11-30 23:44:00,360 - INFO - MSE: 97.8064
+2026-11-30 23:44:00,360 - INFO - RMSE: 9.8897
+2026-11-30 23:44:00,360 - INFO - Evaluating Linear Regression
+2026-11-30 23:44:00,397 - INFO - -----------------------------
+2026-11-30 23:44:00,397 - INFO - Model: Linear Regression
+2026-11-30 23:44:00,397 - INFO - R2 Score: 0.9693
+2026-11-30 23:44:00,397 - INFO - MAE: 4.5729
+2026-11-30 23:44:00,397 - INFO - MSE: 76.3839
+2026-11-30 23:44:00,397 - INFO - RMSE: 8.7398
+2026-11-30 23:44:00,398 - INFO - Evaluating XGBoost Regressor
+2026-11-30 23:44:00,453 - INFO - -----------------------------
+2026-11-30 23:44:00,453 - INFO - Model: XGBoost Regressor
+2026-11-30 23:44:00,453 - INFO - R2 Score: 0.9792
+2026-11-30 23:44:00,453 - INFO - MAE: 3.5228
+2026-11-30 23:44:00,453 - INFO - MSE: 51.6497
+2026-11-30 23:44:00,453 - INFO - RMSE: 7.1868
+2026-11-30 23:44:00,453 - INFO - Evaluating Gradient Boosting Regressor
+2026-11-30 23:44:00,512 - INFO - -----------------------------
+2026-11-30 23:44:00,512 - INFO - Model: Gradient Boosting Regressor
+2026-11-30 23:44:00,512 - INFO - R2 Score: 0.9757
+2026-11-30 23:44:00,512 - INFO - MAE: 4.0894
+2026-11-30 23:44:00,512 - INFO - MSE: 60.5748
+2026-11-30 23:44:00,512 - INFO - RMSE: 7.7830
+2026-11-30 23:44:00,516 - INFO - Model evaluation completed successfully
+2026-11-30 23:44:00,516 - INFO - Evaluation results saved successfully
+2026-11-30 23:44:00,519 - INFO - Selecting best model...
+2026-11-30 23:44:00,548 - INFO - Best model selected: XGBoost Regressor
+2026-11-30 23:44:00,548 - INFO - Model training pipeline completed successfully
