@@ -1,3 +1,17 @@
-2026-11-30 00:30:58,184 - INFO - Starting division operation
-2026-11-30 00:30:58,184 - ERROR - Error in divide_numbers: division by zero
-2026-11-30 00:30:58,184 - ERROR - Error in C:\Users\pc\OneDrive\Desktop\airQuality-ML\test_expection.py , line 11 : Custom error occurred during division
+2026-11-30 21:48:40,974 - INFO - Data loaded from artifacts/raw/airQuality.csv
+2026-11-30 21:48:40,976 - INFO - Missing values handled successfully
+2026-11-30 21:48:40,977 - INFO - Numerical Features: ['latitude', 'longitude', 'pollutant_min', 'pollutant_max', 'pollutant_avg']
+2026-11-30 21:48:40,977 - INFO - Categorical Features: ['country', 'state', 'city', 'station', 'last_update', 'pollutant_id']
+2026-11-30 21:48:40,998 - INFO - Categorical features converted successfully
+2026-11-30 21:48:41,003 - INFO - Outliers handled using IQR method
+2026-11-30 21:48:41,011 - INFO - VIF Data:
+         Feature       VIF
+0          const  1.000000
+1       latitude  1.086284
+2      longitude  1.029980
+3  pollutant_min  2.862297
+4  pollutant_max  2.965149
+2026-11-30 21:48:41,014 - INFO - Features and target defined successfully
+2026-11-30 21:48:41,020 - INFO - Split data saved successfully
+2026-11-30 21:48:41,027 - INFO - Features standardized successfully
+2026-11-30 21:48:41,029 - INFO - Data processing pipeline completed successfully
