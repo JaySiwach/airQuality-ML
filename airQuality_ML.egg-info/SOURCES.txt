@@ -1,11 +1,10 @@
+README.md
 setup.py
 airQuality_ML.egg-info/PKG-INFO
 airQuality_ML.egg-info/SOURCES.txt
 airQuality_ML.egg-info/dependency_links.txt
 airQuality_ML.egg-info/requires.txt
 airQuality_ML.egg-info/top_level.txt
-config/__init__.py
 src/__init__.py
 src/custom_exception_2.py
 src/logger_1.py
-utilis/__init__.py

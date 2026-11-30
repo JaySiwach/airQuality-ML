@@ -5,6 +5,9 @@ Author: Apoorv Sahu Jay Siwach
 Requires-Dist: pandas
 Requires-Dist: numpy
 Requires-Dist: scikit-learn
+Requires-Dist: matplotlib
+Requires-Dist: seaborn
 Requires-Dist: flask
+Requires-Dist: xgboost
 Dynamic: author
 Dynamic: requires-dist
