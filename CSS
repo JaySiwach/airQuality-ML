@@ -1,0 +1,577 @@
+/* static/style.css */
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 8px 24px rgba(15, 23, 42, .06);
+
+  --c-good: #16a34a;
+  --c-satisfactory: #65a30d;
+  --c-moderate: #ca8a04;
+  --c-poor: #ea580c;
+  --c-very-poor: #dc2626;
+  --c-severe: #7f1d1d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #131c2e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2b3a55;
+    --primary: #14b8a6;
+    --primary-dark: #2dd4bf;
+    --error-bg: #3b1219;
+    --error-text: #fca5a5;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.hero { text-align: center; margin-bottom: 1.5rem; }
+.hero .logo { font-size: 2.5rem; }
+.hero h1 { margin: .25rem 0 .5rem; font-size: 1.75rem; }
+.hero p { margin: 0 auto; max-width: 46ch; color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+
+label { font-size: .875rem; font-weight: 600; }
+.unit { font-weight: 400; color: var(--muted); }
+
+select, input {
+  width: 100%;
+  padding: .65rem .75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+select:disabled { opacity: .55; cursor: not-allowed; }
+select:focus, input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.hint { color: var(--muted); font-size: .8rem; }
+#range-hint { display: block; margin-top: .75rem; min-height: 1em; }
+
+.error {
+  margin-top: .75rem;
+  padding: .6rem .8rem;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+.btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary-dark);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:disabled { opacity: .7; cursor: progress; }
+
+.result { text-align: center; }
+.result p { margin: .25rem 0; }
+.result-label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.result-value { font-size: 3rem; font-weight: 700; line-height: 1.1; }
+.result-unit { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.result-meta { color: var(--muted); font-size: .9rem; }
+
+.badge {
+  display: inline-block;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: .9rem;
+  background: var(--muted);
+}
+.cat-good { background: var(--c-good); }
+.cat-satisfactory { background: var(--c-satisfactory); }
+.cat-moderate { background: var(--c-moderate); }
+.cat-poor { background: var(--c-poor); }
+.cat-very-poor { background: var(--c-very-poor); }
+.cat-severe { background: var(--c-severe); }
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 1.1rem; }
+  .result-value { font-size: 2.5rem; }
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Quality Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">🌫️</div>
+      <h1>Air Quality Predictor</h1>
+      <p>Pick a monitoring station, enter the minimum and maximum pollutant readings,
+         and the model predicts the average level.</p>
+    </header>
+
+    <section class="card">
+      <form id="predict-form" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="state">State</label>
+            <select id="state" required><option value="">Loading…</option></select>
+          </div>
+
+          <div class="field">
+            <label for="city">City</label>
+            <select id="city" required disabled><option value="">Select a state first</option></select>
+          </div>
+
+          <div class="field full">
+            <label for="station">Monitoring station</label>
+            <select id="station" required disabled><option value="">Select a city first</option></select>
+            <small id="coords" class="hint"></small>
+          </div>
+
+          <div class="field full">
+            <label for="pollutant">Pollutant</label>
+            <select id="pollutant" required disabled><option value="">Select a station first</option></select>
+          </div>
+
+          <div class="field">
+            <label for="pmin">Minimum reading <span id="unit-min" class="unit"></span></label>
+            <input id="pmin" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25" required>
+          </div>
+
+          <div class="field">
+            <label for="pmax">Maximum reading <span id="unit-max" class="unit"></span></label>
+            <input id="pmax" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 110" required>
+          </div>
+        </div>
+
+        <small id="range-hint" class="hint"></small>
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <button type="submit" id="submit" class="btn">Predict average</button>
+      </form>
+    </section>
+
+    <section id="result" class="card result" hidden aria-live="polite">
+      <p class="result-label">Predicted average</p>
+      <p class="result-value"><span id="r-value">–</span> <span id="r-unit" class="result-unit"></span></p>
+      <p><span id="r-badge" class="badge"></span></p>
+      <p id="r-meta" class="result-meta"></p>
+    </section>
+
+    <footer class="footer">
+      <span id="model-info"></span>
+      <span>Categories follow CPCB breakpoints. For guidance only, not an official AQI.</span>
+    </footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const el = {
+      state: $("state"), city: $("city"), station: $("station"), pollutant: $("pollutant"),
+      pmin: $("pmin"), pmax: $("pmax"), coords: $("coords"), hint: $("range-hint"),
+      error: $("error"), form: $("predict-form"), submit: $("submit"), result: $("result"),
+    };
+    let opts = null;
+
+    function fill(select, items, placeholder) {
+      select.innerHTML = "";
+      const first = new Option(placeholder, "");
+      select.add(first);
+      items.forEach((v) => select.add(new Option(v, v)));
+    }
+
+    function showError(msg) {
+      el.error.textContent = msg;
+      el.error.hidden = !msg;
+    }
+
+    function currentStation() {
+      const list = (opts.hierarchy[el.state.value] || {})[el.city.value] || [];
+      return list.find((s) => s.station === el.station.value);
+    }
+
+    function updateUnits() {
+      const p = el.pollutant.value;
+      const unit = p ? (opts.units[p] || "µg/m³") : "";
+      $("unit-min").textContent = unit ? "(" + unit + ")" : "";
+      $("unit-max").textContent = unit ? "(" + unit + ")" : "";
+      const r = opts.pollutant_ranges[p];
+      el.hint.textContent = r
+        ? "Typical readings for " + p + ": min " + r.typical_min + " – max " + r.typical_max + " " + unit
+        : "";
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("/api/options");
+        opts = await res.json();
+      } catch (e) {
+        showError("Could not load station data. Is the server running?");
+        return;
+      }
+      fill(el.state, Object.keys(opts.hierarchy).sort(), "Select state");
+      const m = opts.model;
+      $("model-info").textContent = "Model: " + m.name + (m.r2 ? " (R² " + m.r2.toFixed(3) + ")" : "");
+    }
+
+    el.state.addEventListener("change", () => {
+      const cities = Object.keys(opts.hierarchy[el.state.value] || {}).sort();
+      fill(el.city, cities, cities.length ? "Select city" : "Select a state first");
+      el.city.disabled = !cities.length;
+      fill(el.station, [], "Select a city first"); el.station.disabled = true;
+      fill(el.pollutant, [], "Select a station first"); el.pollutant.disabled = true;
+      el.coords.textContent = ""; updateUnits();
+    });
+
+    el.city.addEventListener("change", () => {
+      const list = (opts.hierarchy[el.state.value] || {})[el.city.value] || [];
+      fill(el.station, list.map((s) => s.station), list.length ? "Select station" : "Select a city first");
+      el.station.disabled = !list.length;
+      fill(el.pollutant, [], "Select a station first"); el.pollutant.disabled = true;
+      el.coords.textContent = ""; updateUnits();
+    });
+
+    el.station.addEventListener("change", () => {
+      const s = currentStation();
+      el.coords.textContent = s ? "Location: " + s.latitude.toFixed(4) + ", " + s.longitude.toFixed(4) : "";
+      const pols = opts.station_pollutants[el.station.value] || [];
+      fill(el.pollutant, pols, pols.length ? "Select pollutant" : "Select a station first");
+      el.pollutant.disabled = !pols.length;
+      if (pols.length === 1) { el.pollutant.value = pols[0]; }
+      updateUnits();
+    });
+
+    el.pollutant.addEventListener("change", updateUnits);
+
+    el.form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showError("");
+      el.result.hidden = true;
+
+      if (!el.state.value || !el.city.value || !el.station.value || !el.pollutant.value
+          || el.pmin.value === "" || el.pmax.value === "") {
+        showError("Please fill in every field."); return;
+      }
+      if (parseFloat(el.pmin.value) > parseFloat(el.pmax.value)) {
+        showError("Minimum cannot be greater than maximum."); return;
+      }
+
+      el.submit.disabled = true; el.submit.textContent = "Predicting…";
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            state: el.state.value, city: el.city.value, station: el.station.value,
+            pollutant: el.pollutant.value,
+            pollutant_min: el.pmin.value, pollutant_max: el.pmax.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) { showError(data.error || "Something went wrong."); return; }
+
+        $("r-value").textContent = data.prediction;
+        $("r-unit").textContent = data.pollutant + " · " + data.unit;
+        const badge = $("r-badge");
+        if (data.category) {
+          badge.textContent = data.category;
+          badge.className = "badge cat-" + data.category.toLowerCase().replace(" ", "-");
+          badge.hidden = false;
+        } else { badge.hidden = true; }
+        $("r-meta").textContent = data.station + ", " + data.city + ", " + data.state;
+        el.result.hidden = false;
+        el.result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (err) {
+        showError("Could not reach the server.");
+      } finally {
+        el.submit.disabled = false; el.submit.textContent = "Predict average";
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
+
+
+# application.py
+# ---------------------------
+# Flask web app for the Air Quality ML project.
+# Predicts pollutant_avg from station + pollutant_min / pollutant_max
+# using the best model saved in artifacts/models/best_model.pkl.
+
+import os
+
+import joblib
+import pandas as pd
+from flask import Flask, jsonify, render_template, request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(BASE_DIR, "airQuality.csv")
+MODEL_PATH = os.path.join(BASE_DIR, "artifacts", "models", "best_model.pkl")
+MODEL_NAME_PATH = os.path.join(BASE_DIR, "artifacts", "models", "best_model_name.txt")
+RESULTS_PATH = os.path.join(BASE_DIR, "artifacts", "models", "model_evaluation_results.csv")
+
+# Column order the model was trained on (see src/data_processing_3.py)
+FEATURES = [
+    "country", "state", "city", "station", "last_update",
+    "latitude", "longitude", "pollutant_id", "pollutant_min", "pollutant_max",
+]
+CAT_COLS = ["country", "state", "city", "station", "last_update", "pollutant_id"]
+CLIP_COLS = ["longitude", "pollutant_min", "pollutant_max"]  # pollutant_avg is the target
+
+# CPCB category breakpoints (upper bounds of Good, Satisfactory, Moderate, Poor, Very Poor)
+CATEGORIES = ["Good", "Satisfactory", "Moderate", "Poor", "Very Poor", "Severe"]
+BREAKPOINTS = {
+    "PM2.5": [30, 60, 90, 120, 250],
+    "PM10": [50, 100, 250, 350, 430],
+    "NO2": [40, 80, 180, 280, 400],
+    "OZONE": [50, 100, 168, 208, 748],
+    "CO": [1, 2, 10, 17, 34],
+    "SO2": [40, 80, 380, 800, 1600],
+    "NH3": [200, 400, 800, 1200, 1800],
+}
+UNITS = {"CO": "mg/m³"}  # everything else is µg/m³
+
+app = Flask(__name__)
+
+
+# --------------------------------------------------------------------------
+# Startup: load model and rebuild the same encoders / clipping bounds used in training
+# --------------------------------------------------------------------------
+model = joblib.load(MODEL_PATH)
+
+model_name = "Best model"
+if os.path.exists(MODEL_NAME_PATH):
+    with open(MODEL_NAME_PATH, encoding="utf-8") as f:
+        model_name = f.read().strip() or model_name
+
+model_r2 = None
+if os.path.exists(RESULTS_PATH):
+    res = pd.read_csv(RESULTS_PATH)
+    row = res[res["Model"] == model_name]
+    if not row.empty:
+        model_r2 = float(row.iloc[0]["r2_score"])
+
+raw = pd.read_csv(DATA_PATH)
+
+# Median imputation (as in handle_missing_values)
+for col in ["pollutant_min", "pollutant_max", "pollutant_avg"]:
+    raw[col] = raw[col].fillna(raw[col].median())
+
+# LabelEncoder equivalent: sorted unique string values -> 0..n-1
+encoders = {}
+for col in CAT_COLS:
+    classes = sorted(raw[col].astype(str).unique())
+    encoders[col] = {v: i for i, v in enumerate(classes)}
+
+# IQR clipping bounds (as in handle_outliers)
+clip_bounds = {}
+for col in CLIP_COLS + ["pollutant_avg"]:
+    q1, q3 = raw[col].quantile(0.25), raw[col].quantile(0.75)
+    iqr = q3 - q1
+    clip_bounds[col] = (q1 - 1.5 * iqr, q3 + 1.5 * iqr)
+
+# Lookup tables for the UI: state -> city -> station (with coordinates), station -> pollutants
+stations = (
+    raw.drop_duplicates("station")[["state", "city", "station", "latitude", "longitude"]]
+    .sort_values(["state", "city", "station"])
+)
+
+hierarchy = {}
+for r in stations.itertuples(index=False):
+    hierarchy.setdefault(r.state, {}).setdefault(r.city, []).append(
+        {"station": r.station, "latitude": float(r.latitude), "longitude": float(r.longitude)}
+    )
+
+station_pollutants = {
+    s: sorted(g["pollutant_id"].unique().tolist())
+    for s, g in raw.groupby("station")
+}
+
+pollutant_ranges = {
+    p: {
+        "min": float(g["pollutant_min"].min()),
+        "max": float(g["pollutant_max"].max()),
+        "typical_min": float(g["pollutant_min"].median()),
+        "typical_max": float(g["pollutant_max"].median()),
+    }
+    for p, g in raw.groupby("pollutant_id")
+}
+
+
+def categorize(pollutant, value):
+    bps = BREAKPOINTS.get(pollutant)
+    if not bps:
+        return None
+    for i, upper in enumerate(bps):
+        if value <= upper:
+            return CATEGORIES[i]
+    return CATEGORIES[-1]
+
+
+# --------------------------------------------------------------------------
+# Routes
+# --------------------------------------------------------------------------
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/api/options")
+def options():
+    return jsonify(
+        {
+            "hierarchy": hierarchy,
+            "station_pollutants": station_pollutants,
+            "pollutant_ranges": pollutant_ranges,
+            "units": UNITS,
+            "model": {"name": model_name, "r2": model_r2},
+        }
+    )
+
+
+@app.route("/api/predict", methods=["POST"])
+def predict():
+    data = request.get_json(silent=True) or {}
+
+    try:
+        state = str(data["state"])
+        city = str(data["city"])
+        station = str(data["station"])
+        pollutant = str(data["pollutant"])
+        p_min = float(data["pollutant_min"])
+        p_max = float(data["pollutant_max"])
+    except (KeyError, TypeError, ValueError):
+        return jsonify({"error": "Please fill in every field with valid values."}), 400
+
+    # Validation
+    if p_min < 0 or p_max < 0:
+        return jsonify({"error": "Pollutant values cannot be negative."}), 400
+    if p_min > p_max:
+        return jsonify({"error": "Minimum value cannot be greater than maximum value."}), 400
+    if pollutant not in encoders["pollutant_id"]:
+        return jsonify({"error": f"Unknown pollutant: {pollutant}"}), 400
+    for col, val in (("state", state), ("city", city), ("station", station)):
+        if val not in encoders[col]:
+            return jsonify({"error": f"Unknown {col}: {val}"}), 400
+
+    match = stations[stations["station"] == station]
+    if match.empty:
+        return jsonify({"error": "Unknown station."}), 400
+    lat = float(match.iloc[0]["latitude"])
+    lon = float(match.iloc[0]["longitude"])
+
+    # Build the feature row exactly as in training
+    lo, hi = clip_bounds["longitude"]
+    lon = min(max(lon, lo), hi)
+    lo, hi = clip_bounds["pollutant_min"]
+    p_min_c = min(max(p_min, lo), hi)
+    lo, hi = clip_bounds["pollutant_max"]
+    p_max_c = min(max(p_max, lo), hi)
+
+    row = {
+        "country": encoders["country"]["India"],
+        "state": encoders["state"][state],
+        "city": encoders["city"][city],
+        "station": encoders["station"][station],
+        "last_update": 0,  # single timestamp in training data -> constant
+        "latitude": lat,
+        "longitude": lon,
+        "pollutant_id": encoders["pollutant_id"][pollutant],
+        "pollutant_min": p_min_c,
+        "pollutant_max": p_max_c,
+    }
+    X = pd.DataFrame([row], columns=FEATURES)
+
+    try:
+        pred = float(model.predict(X)[0])
+    except Exception as exc:  # pragma: no cover
+        return jsonify({"error": f"Prediction failed: {exc}"}), 500
+
+    # An average can't fall outside [min, max]
+    pred = max(p_min, min(pred, p_max))
+
+    return jsonify(
+        {
+            "prediction": round(pred, 1),
+            "pollutant": pollutant,
+            "unit": UNITS.get(pollutant, "µg/m³"),
+            "category": categorize(pollutant, pred),
+            "station": station,
+            "city": city,
+            "state": state,
+            "model": model_name,
+        }
+    )
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
